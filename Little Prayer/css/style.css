@@ -1,0 +1,143 @@
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--ivory:#FFF5E2;--gold:#E7C77D;--powder:#AFC9E5;--marian:#789CC8;--peach:#F2C6B2;--rose:#E7AFAE;--navy:#243B64;--brown:#76563D;
+--head:'Cormorant Garamond',Georgia,serif;--body:'Nunito',system-ui,sans-serif;background:var(--powder)}
+*{box-sizing:border-box}
+/* langit lembut, cahaya altar, dan tekstur kertas */
+body{margin:0;min-height:100vh;color:var(--navy);font:500 19px/1.7 var(--body);
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E"),
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='%23fff' opacity='.55'%3E%3Cpath d='M20 12l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3Ccircle cx='66' cy='62' r='2'/%3E%3C/svg%3E"),
+radial-gradient(ellipse at 50% 0,#fff6d8 0,transparent 55%),linear-gradient(var(--powder),var(--ivory) 45%,var(--peach))}
+nav,main{max-width:640px;margin:auto;padding:14px 16px}
+main{text-align:center;padding-bottom:48px}
+h1,h2,strong,button{font-family:var(--head);font-weight:700}
+h1{font-size:clamp(34px,9vw,48px);line-height:1.1;margin:14px 0;overflow-wrap:anywhere}
+h1:focus{outline:none}
+button{font-size:21px;line-height:1.2;min-height:52px;padding:10px 24px;color:var(--navy);background:var(--ivory);border:2px solid var(--gold);border-radius:14px;box-shadow:inset 0 0 0 3px var(--ivory),inset 0 0 0 4px var(--gold),0 4px 0 rgba(118,86,61,.3);cursor:pointer}
+button.main{background:var(--navy);color:var(--ivory);box-shadow:inset 0 0 0 3px var(--navy),inset 0 0 0 4px var(--gold),0 5px 0 var(--brown);font-size:25px;padding:14px 34px;border-radius:999px}
+button:active:not(:disabled){transform:translateY(3px)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+nav button{font-size:19px;min-height:46px;padding:6px}
+nav button[aria-current]{background:var(--gold);box-shadow:inset 0 0 0 3px var(--gold),inset 0 0 0 4px var(--ivory)}
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:24px 0}
+/* lembar buku */
+.book,.page{position:relative;background:radial-gradient(circle at 50% 30%,#fffdf6,var(--ivory));border:2px solid var(--gold);box-shadow:inset 0 0 0 6px var(--ivory),inset 0 0 0 7px var(--gold),0 12px 30px rgba(36,59,100,.2)}
+.book{padding:20px 18px;border-radius:50% 50% 20px 20px/90px 90px 20px 20px}
+.book h1{margin:28px auto 8px}
+.book .brand{font-size:clamp(46px,13vw,68px);text-shadow:0 2px 0 var(--gold)}
+.pic{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;margin:0;background:var(--peach);font-size:15px}
+.pic img,.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic.arch{aspect-ratio:4/3;border:4px solid var(--gold);border-radius:50% 50% 14px 14px/34% 34% 14px 14px}
+.pic.hero{margin:14px 0}
+.banners{display:grid;gap:22px}
+.banner{--tint:var(--powder);display:block;width:100%;padding:10px 10px 16px;text-align:center;background:var(--tint);border:2px solid var(--gold);border-radius:50% 50% 18px 18px/80px 80px 18px 18px;box-shadow:inset 0 0 0 3px var(--ivory),0 8px 18px rgba(36,59,100,.2)}
+.harian{--tint:var(--peach)}.terkasih{--tint:var(--rose)}.natal{--tint:var(--gold)}
+.banner strong,.banner h1{display:block;font-size:30px;line-height:1.15;margin:10px 6px 0}
+.banner small{display:block;font:500 16px/1.4 var(--body);margin-top:4px}
+.banner.dasar .pic img{object-position:30% center}
+.list{display:grid;gap:12px}
+.list button{display:flex;gap:12px;align-items:center;text-align:left;min-height:62px;font-size:23px}
+.list button::before{content:"✿";color:var(--marian);font-size:24px}
+/* halaman baca */
+.back{text-align:left;margin-bottom:12px}
+.art{position:relative;aspect-ratio:4/3;overflow:hidden;border:5px solid var(--gold);border-radius:50% 50% 0 0/36% 36% 0 0;background:var(--peach)}
+.art-salam-maria img{object-position:85% center}
+.art-bapa-kami img,.art-pagi img{object-position:35% center}
+.art-tobat img,.art-terpujilah img,.art-kemuliaan img{object-position:25% center}
+.art-malam img,.art-sebelum-tidur img{filter:brightness(.82) saturate(.9) hue-rotate(-8deg)}
+.page{margin:-26px 6px 0;padding:22px 24px 30px;border-radius:26px}
+.page h1{font-size:clamp(32px,8.5vw,42px);margin:4px 0}
+.divider{display:flex;align-items:center;gap:12px;color:#a9833a;font-size:22px}
+.divider::before,.divider::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.page p{white-space:pre-line;font-size:clamp(21px,5.6vw,24px);line-height:1.8;max-width:30em;margin:14px auto}
+.page .amen{display:inline-block;margin:10px 0 0;padding:4px 46px 8px;background:var(--rose);font:700 34px/1.2 var(--head);clip-path:polygon(0 0,100% 0,calc(100% - 18px) 50%,100% 100%,0 100%,18px 50%)}
+/* rapikan halaman baca di HP */
+.art{aspect-ratio:16/10;border-radius:50% 50% 0 0/30% 30% 0 0}
+.page{margin:-26px -6px 0;padding:20px 12px 28px}
+.page p{font-size:clamp(18px,4.85vw,23px);text-wrap:pretty}
+.back{margin-bottom:8px}
+.back button{font-size:18px;min-height:44px;padding:6px 18px}
+/* gambar halaman depan */
+.pic.portrait{aspect-ratio:3/4;border-radius:50% 50% 14px 14px/14% 14% 14px 14px}
+/* ilustrasi altar untuk Doa Dasar */
+.banner.dasar .pic img,.dasar .art img{object-position:center}
+.dasar .art-salam-maria img{object-position:8% center}
+/* Doa Pagi: gambar tegak, bingkai lebih tinggi */
+.art.art-pagi{aspect-ratio:1;border-radius:50% 50% 0 0/20% 20% 0 0}
+.art.art-pagi img{object-position:center 60%}
+/* Doa Bapa Kami */
+.art.art-bapa-kami{aspect-ratio:1;border-radius:50% 50% 0 0/20% 20% 0 0}
+.dasar .art-bapa-kami img{object-position:center 25%}
+.art.art-bapa-kami{aspect-ratio:9/10}
+.art-bapa-kami+.page{margin-top:-8px}
+.dasar .art-bapa-kami img{object-position:center 30%}
+/* Doa Salam Maria */
+.art.art-salam-maria{aspect-ratio:9/10;border-radius:50% 50% 0 0/20% 20% 0 0}
+.art-salam-maria+.page{margin-top:-8px}
+.dasar .art-salam-maria img{object-position:center 5%}
+/* Doa Kemuliaan: gambar utuh */
+.art.art-kemuliaan{aspect-ratio:3/4;border-radius:50% 50% 0 0/12% 12% 0 0}
+.art-kemuliaan+.page{margin-top:-8px}
+.dasar .art-kemuliaan img{object-position:center}
+/* Doa Aku Percaya: gambar utuh */
+.art.art-aku-percaya{aspect-ratio:3/4;border-radius:50% 50% 0 0/12% 12% 0 0}
+.art-aku-percaya+.page{margin-top:-8px}
+.dasar .art-aku-percaya img{object-position:center}
+/* Doa Tobat: gambar utuh */
+.art.art-tobat{aspect-ratio:3/4;border-radius:50% 50% 0 0/12% 12% 0 0}
+.art-tobat+.page{margin-top:-8px}
+.dasar .art-tobat img{object-position:center}
+/* Doa Terpujilah */
+.art.art-terpujilah{aspect-ratio:9/10;border-radius:50% 50% 0 0/12% 12% 0 0}
+.art-terpujilah+.page{margin-top:-8px}
+.dasar .art-terpujilah img{object-position:center 5%}
+/* Doa Malam: warna asli gambar */
+.art.art-malam{aspect-ratio:9/10;border-radius:50% 50% 0 0/12% 12% 0 0}
+.art-malam+.page{margin-top:-8px}
+.art.art-malam img{object-position:center 5%;filter:none}
+/* Doa Sebelum Makan */
+.art.art-sebelum-makan{aspect-ratio:9/10;border-radius:50% 50% 0 0/10% 10% 0 0}
+.art-sebelum-makan+.page{margin-top:-8px}
+/* Doa Sesudah Makan */
+.art.art-sesudah-makan{aspect-ratio:9/10;border-radius:50% 50% 0 0/10% 10% 0 0}
+.art-sesudah-makan+.page{margin-top:-8px}
+/* Doa Sebelum Belajar */
+.art.art-sebelum-belajar{aspect-ratio:9/10;border-radius:50% 50% 0 0/10% 10% 0 0}
+.art-sebelum-belajar+.page{margin-top:-8px}
+/* Doa Sesudah Belajar */
+.art.art-sesudah-belajar{aspect-ratio:9/10;border-radius:50% 50% 0 0/10% 10% 0 0}
+.art-sesudah-belajar+.page{margin-top:-8px}
+/* Doa Sebelum Tidur: warna asli gambar */
+.art.art-sebelum-tidur{aspect-ratio:9/10;border-radius:50% 50% 0 0/10% 10% 0 0}
+.art-sebelum-tidur+.page{margin-top:-8px}
+.art.art-sebelum-tidur img{object-position:center;filter:none}
+/* Doa untuk Ayah dan Ibu: gambar persegi, utuh */
+.art.art-ayah-ibu{aspect-ratio:1;border-radius:50% 50% 0 0/8% 8% 0 0}
+.art-ayah-ibu+.page{margin-top:-8px}
+/* Doa untuk Keluarga: gambar persegi, utuh */
+.art.art-keluarga{aspect-ratio:1;border-radius:50% 50% 0 0/8% 8% 0 0}
+.art-keluarga+.page{margin-top:-8px}
+/* Doa untuk Teman: lengkung dibuat landai agar salib gereja tidak terpotong */
+.art.art-teman{aspect-ratio:1;border-radius:50% 50% 0 0/5% 5% 0 0}
+.art-teman+.page{margin-top:-8px}
+/* Doa untuk Guru: gambar persegi, utuh */
+.art.art-guru{aspect-ratio:1;border-radius:50% 50% 0 0/5% 5% 0 0}
+.art-guru+.page{margin-top:-8px}
+/* Doa untuk Orang Sakit: lengkung landai agar salib utuh */
+.art.art-sakit{aspect-ratio:1;border-radius:50% 50% 0 0/4% 4% 0 0}
+.art-sakit+.page{margin-top:-8px}
+/* Doa untuk Orang yang Telah Meninggal: lengkung landai agar merpati utuh */
+.art.art-meninggal{aspect-ratio:1;border-radius:50% 50% 0 0/4% 4% 0 0}
+.art-meninggal+.page{margin-top:-8px}
+/* Doa Menyambut Natal: gambar persegi, utuh */
+.art.art-menyambut-natal{aspect-ratio:1;border-radius:50% 50% 0 0/5% 5% 0 0}
+.art-menyambut-natal+.page{margin-top:-8px}
+/* Doa di Hadapan Bayi Yesus: gambar persegi, utuh */
+.art.art-bayi-yesus{aspect-ratio:1;border-radius:50% 50% 0 0/6% 6% 0 0}
+.art-bayi-yesus+.page{margin-top:-8px}
+/* Doa Syukur Natal: lengkung landai agar salib dan karangan Natal utuh */
+.art.art-syukur-natal{aspect-ratio:1;border-radius:50% 50% 0 0/4% 4% 0 0}
+.art-syukur-natal+.page{margin-top:-8px}
+/* tombol pasang */
+.pasang p{font-size:16px;line-height:1.5;margin:10px 0 0}
